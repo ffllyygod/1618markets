@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Live gold, Nasdaq and crypto charts, session hours and calendar | 1618 Markets</title>
+  <meta name="description" content="Live XAU/USD, Nasdaq 100 and Bitcoin charts, gold and Nasdaq trading hours and the London and New York sessions in your local time, plus the US economic calendar and heatmaps.">
+  <link rel="canonical" href="https://1618markets.com/markets.html">
+  <meta name="theme-color" content="#0B0B0A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="1618 Markets">
+  <meta property="og:title" content="Live gold, Nasdaq and crypto charts, session hours and calendar | 1618 Markets">
+  <meta property="og:description" content="Live XAU/USD, Nasdaq 100 and Bitcoin charts, gold and Nasdaq trading hours and the London and New York sessions in your local time, plus the US economic calendar and heatmaps.">
+  <meta property="og:url" content="https://1618markets.com/markets.html">
+  <meta property="og:image" content="https://1618markets.com/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"EducationalOrganization","name":"1618 Markets","url":"https://1618markets.com","logo":"https://1618markets.com/assets/img/logo.svg","description":"Trading education for gold, Nasdaq and crypto","sameAs":["https://www.instagram.com/1618markets/"]}
+  </script>
+</head>
+<body data-page="markets">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr" id="hdr">
+    <div class="hdr__bar wrap">
+      <a class="brand" href="./" aria-label="1618 Markets, home">
+        <img src="assets/img/logo.svg" alt="" width="34" height="34">
+        <span class="brand__name">1618 <span>Markets</span></span>
+      </a>
+      <nav class="hdr__nav" aria-label="Main">
+        <a href="./" data-nav="home">Home</a>
+        <a href="markets.html" data-nav="markets" aria-current="page">Live markets</a>
+        <a href="tools.html" data-nav="tools">Tools</a>
+        <a href="learn.html" data-nav="learn">Learn</a>
+        <a href="./#programs" data-nav="programs">Programs</a>
+      </nav>
+      <div class="hdr__end">
+        <a class="hdr__ig" href="https://www.instagram.com/1618markets/" target="_blank" rel="noopener" aria-label="Instagram @1618markets">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="f"/></svg>
+        </a>
+        <a class="btn btn--gold btn--sm" href="book.html" data-nav="book">Book a free call</a>
+        <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+      <a href="./">Home</a>
+      <a href="markets.html">Live markets</a>
+      <a href="tools.html">Trader tools</a>
+      <a href="learn.html">Learn</a>
+      <a href="./#programs">Programs</a>
+      <a href="book.html">Book a free call</a>
+      <a href="https://www.instagram.com/1618markets/" target="_blank" rel="noopener">Instagram @1618markets</a>
+    </nav>
+    <div class="tape" data-tv="ticker" aria-label="Live market prices"></div>
+  </header>
+
+  <main id="main">
+
+    <section class="phead">
+      <div class="wrap">
+        <p class="crumbs"><a href="./">Home</a> / Live markets</p>
+        <h1 class="h1 h1--page">Live markets</h1>
+        <p class="lead">What's open, what's moving and what's on the calendar for gold, the Nasdaq 100 and crypto, all shown in your own time. Data from TradingView; some prices may be delayed.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--top" id="sessions">
+      <div class="wrap">
+        <div class="panel-h">
+          <div><span class="kicker">Market hours</span><h2 class="h2 h2--panel">Who's open right now</h2></div>
+          <span class="mono muted" id="boardNow"></span>
+        </div>
+        <div class="card board">
+          <table>
+            <thead><tr><th scope="col">Market</th><th scope="col">Local hours</th><th scope="col" id="boardTz">Today, your time</th><th scope="col">Status</th><th scope="col" id="boardTl">00:00 – 24:00</th></tr></thead>
+            <tbody id="sessionBoard"></tbody>
+          </table>
+        </div>
+        <p class="note">Hours follow each market's own timezone, so daylight-saving changes in London and New York are applied automatically. Gold and Nasdaq futures follow CME Globex hours; CFD brokers' hours can differ by a few minutes. US holidays and early closes are not shown.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="chart">
+      <div class="wrap">
+        <div class="panel-h">
+          <div><span class="kicker">Chart</span><h2 class="h2 h2--panel">Live chart</h2></div>
+          <div class="tabs" role="tablist" aria-label="Chart symbol" data-tabs="#mainChart">
+            <button role="tab" aria-selected="true" data-symbol="OANDA:XAUUSD">Gold</button>
+            <button role="tab" aria-selected="false" data-symbol="FOREXCOM:NSXUSD">Nasdaq 100</button>
+            <button role="tab" aria-selected="false" data-symbol="BITSTAMP:BTCUSD">Bitcoin</button>
+            <button role="tab" aria-selected="false" data-symbol="BITSTAMP:ETHUSD">Ethereum</button>
+            <button role="tab" aria-selected="false" data-symbol="TVC:DXY">Dollar index</button>
+          </div>
+        </div>
+        <div class="tv tv--chart" id="mainChart" data-tv="chart" data-symbol="OANDA:XAUUSD"><span class="tv__load">Loading chart…</span></div>
+        <p class="note">Tip: open the drawing tools on the left and use the Fib retracement tool from a swing low to a swing high.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="calendar">
+      <div class="wrap mgrid">
+        <div>
+          <div class="panel-h"><div><span class="kicker">Economic calendar</span><h2 class="h2 h2--panel">Events that move markets</h2></div></div>
+          <div class="tv tv--tall" data-tv="calendar"><span class="tv__load">Loading calendar…</span></div>
+          <p class="note">High and medium importance events for the US, Eurozone, UK, China and Japan. US releases (CPI, jobs, Fed decisions) move gold and the Nasdaq most. Times are in your device's timezone.</p>
+        </div>
+        <div>
+          <div class="panel-h"><div><span class="kicker">Overview</span><h2 class="h2 h2--panel">Market snapshot</h2></div></div>
+          <div class="tv tv--tall" data-tv="overview"><span class="tv__load">Loading prices…</span></div>
+          <p class="note">Switch tabs for gold and its drivers, the Nasdaq 100's largest stocks, and crypto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="heatmaps">
+      <div class="wrap">
+        <div class="panel-h">
+          <div><span class="kicker">Heatmaps</span><h2 class="h2 h2--panel">Where the money is moving</h2></div>
+          <div class="tabs" role="tablist" aria-label="Heatmap" data-tabs="#heatmap">
+            <button role="tab" aria-selected="true" data-widget="crypto">Crypto</button>
+            <button role="tab" aria-selected="false" data-widget="stocks">Nasdaq 100 stocks</button>
+          </div>
+        </div>
+        <div class="tv tv--map" id="heatmap" data-tv="crypto"><span class="tv__load">Loading heatmap…</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="card cta">
+          <div>
+            <h2 class="h2">Charts are the easy part.</h2>
+            <p>Knowing what to do with them, and how much to risk, is what we teach. Book a free call to find the right starting point.</p>
+          </div>
+          <div class="cta__btns"><a class="btn btn--gold" href="book.html">Book a free call</a><a class="btn btn--line" href="tools.html">Open the calculators</a></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__top">
+        <div class="ftr__brand">
+          <a class="brand" href="./" aria-label="1618 Markets, home">
+            <img src="assets/img/logo.svg" alt="" width="34" height="34">
+            <span class="brand__name">1618 <span>Markets</span></span>
+          </a>
+          <p>Trading education for gold, the Nasdaq 100 and crypto. Price structure, Fibonacci and risk management, taught step by step.</p>
+          <a class="ftr__ig" href="https://www.instagram.com/1618markets/" target="_blank" rel="noopener">Follow @1618markets on Instagram</a>
+        </div>
+        <div class="ftr__cols">
+          <div>
+            <h2>Learn</h2>
+            <a href="./#programs">Programs</a>
+            <a href="learn.html">Free lessons</a>
+            <a href="book.html">Book a free call</a>
+          </div>
+          <div>
+            <h2>Trade</h2>
+            <a href="markets.html">Live markets</a>
+            <a href="markets.html#sessions">Market hours</a>
+            <a href="markets.html#calendar">Economic calendar</a>
+            <a href="tools.html">Calculators</a>
+          </div>
+          <div>
+            <h2>Company</h2>
+            <a href="mailto:hello@1618markets.com">hello@1618markets.com</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+          </div>
+        </div>
+      </div>
+      <p class="ftr__risk"><strong>Risk warning.</strong> Trading gold, index futures and CFDs, and crypto assets carries a high risk of loss, and leverage makes losses larger. Most retail traders of leveraged products lose money. 1618 Markets provides education only. Nothing on this website is investment advice or a recommendation to buy or sell. <a href="disclaimer.html">Read the full disclaimer</a>.</p>
+      <div class="ftr__end">
+        <span>© 2026 1618 Markets</span>
+        <span>Market data by <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js" defer></script>
+  
+</body>
+</html>

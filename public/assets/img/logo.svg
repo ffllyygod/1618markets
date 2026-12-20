@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="1618 Markets">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A6326"/><stop offset=".32" stop-color="#E8C77F"/>
+      <stop offset=".5" stop-color="#F7E4AE"/><stop offset=".7" stop-color="#C99A42"/><stop offset="1" stop-color="#7E5A21"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <path fill-rule="evenodd" d="M50 26c20.4 0 35 10.7 35 24S70.4 74 50 74 15 63.3 15 50s14.6-24 35-24Zm0 4.6c-12.6 0-21 8.8-21 19.4S37.4 69.4 50 69.4 71 60.6 71 50 62.6 30.6 50 30.6Z"/>
+    <path d="M45.6 13.5h8.8V86.5h-8.8z"/>
+    <path d="M37 10h26v3.5H37zM37 86.5h26V90H37z"/>
+  </g>
+</svg>

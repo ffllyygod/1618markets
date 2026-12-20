@@ -1,0 +1,14 @@
+{
+  "_readme": "Edit these values, then run: npm run build",
+  "siteUrl": "https://1618markets.com",
+  "name": "1618 Markets",
+  "tagline": "Trading education for gold, Nasdaq and crypto",
+  "youtube": "https://www.youtube.com/@1618markets",
+  "discord": "https://discord.com/invite/hGkHjt7fn",
+  "instagram": "https://www.instagram.com/1618markets/",
+  "instagramHandle": "@1618markets",
+  "email": "hello@1618markets.com",
+  "calendlyUrl": "",
+  "callMinutes": "20",
+  "year": "2026"
+}

@@ -1,0 +1,85 @@
+Live gold, Nasdaq and crypto charts, session hours and calendar | 1618 Markets
+
+
+    <section class="phead">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> / Live markets</p>
+        <h1 class="h1 h1--page">Live markets</h1>
+        <p class="lead">What's open, what's moving and what's on the calendar for gold, the Nasdaq 100 and crypto, all shown in your own time. Data from TradingView; some prices may be delayed.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--top" id="sessions">
+      <div class="wrap">
+        <div class="panel-h">
+          <div><span class="kicker">Market hours</span><h2 class="h2 h2--panel">Who's open right now</h2></div>
+          <span class="mono muted" id="boardNow"></span>
+        </div>
+        <div class="card board">
+          <table>
+            <thead><tr><th scope="col">Market</th><th scope="col">Local hours</th><th scope="col" id="boardTz">Today, your time</th><th scope="col">Status</th><th scope="col" id="boardTl">00:00 – 24:00</th></tr></thead>
+            <tbody id="sessionBoard"></tbody>
+          </table>
+        </div>
+        <p class="note">Hours follow each market's own timezone, so daylight-saving changes in London and New York are applied automatically. Gold and Nasdaq futures follow CME Globex hours; CFD brokers' hours can differ by a few minutes. US holidays and early closes are not shown.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="chart">
+      <div class="wrap">
+        <div class="panel-h">
+          <div><span class="kicker">Chart</span><h2 class="h2 h2--panel">Live chart</h2></div>
+          <div class="tabs" role="tablist" aria-label="Chart symbol" data-tabs="#mainChart">
+            <button role="tab" aria-selected="true" data-symbol="OANDA:XAUUSD">Gold</button>
+            <button role="tab" aria-selected="false" data-symbol="FOREXCOM:NSXUSD">Nasdaq 100</button>
+            <button role="tab" aria-selected="false" data-symbol="BITSTAMP:BTCUSD">Bitcoin</button>
+            <button role="tab" aria-selected="false" data-symbol="BITSTAMP:ETHUSD">Ethereum</button>
+            <button role="tab" aria-selected="false" data-symbol="TVC:DXY">Dollar index</button>
+          </div>
+        </div>
+        <div class="tv tv--chart" id="mainChart" data-tv="chart" data-symbol="OANDA:XAUUSD"><span class="tv__load">Loading chart…</span></div>
+        <p class="note">Tip: open the drawing tools on the left and use the Fib retracement tool from a swing low to a swing high.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="calendar">
+      <div class="wrap mgrid">
+        <div>
+          <div class="panel-h"><div><span class="kicker">Economic calendar</span><h2 class="h2 h2--panel">Events that move markets</h2></div></div>
+          <div class="tv tv--tall" data-tv="calendar"><span class="tv__load">Loading calendar…</span></div>
+          <p class="note">High and medium importance events for the US, Eurozone, UK, China and Japan. US releases (CPI, jobs, Fed decisions) move gold and the Nasdaq most. Times are in your device's timezone.</p>
+        </div>
+        <div>
+          <div class="panel-h"><div><span class="kicker">Overview</span><h2 class="h2 h2--panel">Market snapshot</h2></div></div>
+          <div class="tv tv--tall" data-tv="overview"><span class="tv__load">Loading prices…</span></div>
+          <p class="note">Switch tabs for gold and its drivers, the Nasdaq 100's largest stocks, and crypto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="heatmaps">
+      <div class="wrap">
+        <div class="panel-h">
+          <div><span class="kicker">Heatmaps</span><h2 class="h2 h2--panel">Where the money is moving</h2></div>
+          <div class="tabs" role="tablist" aria-label="Heatmap" data-tabs="#heatmap">
+            <button role="tab" aria-selected="true" data-widget="crypto">Crypto</button>
+            <button role="tab" aria-selected="false" data-widget="stocks">Nasdaq 100 stocks</button>
+          </div>
+        </div>
+        <div class="tv tv--map" id="heatmap" data-tv="crypto"><span class="tv__load">Loading heatmap…</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="card cta">
+          <div>
+            <h2 class="h2">Charts are the easy part.</h2>
+            <p>Knowing what to do with them, and how much to risk, is what we teach. Book a free call to find the right starting point.</p>
+          </div>
+          <div class="cta__btns"><a class="btn btn--gold" href="/book">Book a free call</a><a class="btn btn--line" href="/tools">Open the calculators</a></div>
+        </div>
+      </div>
+    </section>
+
+  

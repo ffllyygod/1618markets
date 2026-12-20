@@ -1,0 +1,153 @@
+Trading calculators: position size, Fibonacci, pivot points | 1618 Markets
+
+
+    <section class="phead">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> / Tools</p>
+        <h1 class="h1 h1--page">Trader tools</h1>
+        <p class="lead">Six calculators for planning a trade before you place it. Everything runs in your browser and nothing you type is sent anywhere.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--top">
+      <div class="wrap tools">
+        <div class="tnav" role="tablist" aria-label="Calculators" aria-orientation="vertical">
+          <button role="tab" id="t-position" aria-controls="position" aria-selected="true"><span>01</span>Position size</button>
+          <button role="tab" id="t-riskreward" aria-controls="riskreward" aria-selected="false"><span>02</span>Risk : reward</button>
+          <button role="tab" id="t-fibonacci" aria-controls="fibonacci" aria-selected="false"><span>03</span>Fibonacci levels</button>
+          <button role="tab" id="t-pivots" aria-controls="pivots" aria-selected="false"><span>04</span>Pivot points</button>
+          <button role="tab" id="t-compounding" aria-controls="compounding" aria-selected="false"><span>05</span>Compounding</button>
+          <button role="tab" id="t-drawdown" aria-controls="drawdown" aria-selected="false"><span>06</span>Drawdown recovery</button>
+        </div>
+
+        <div>
+          <!-- 01 Position size -->
+          <section class="card tool" id="position" role="tabpanel" aria-labelledby="t-position">
+            <header class="tool__head"><h2 class="h3">Position size calculator</h2><p>How many lots, contracts or coins to trade so that, if your stop is hit, you lose only the amount you planned. Pick an instrument and the contract value fills in.</p></header>
+            <div class="tool__body">
+              <form class="form" data-calc="position" novalidate>
+                <div class="fld"><label for="p-inst">Instrument</label>
+                  <select id="p-inst" name="inst">
+                    <optgroup label="Gold">
+                      <option value="xau" selected>XAU/USD, CFD or spot (1 lot = 100 oz)</option>
+                      <option value="gc">Gold futures, GC (100 oz)</option>
+                      <option value="mgc">Micro gold futures, MGC (10 oz)</option>
+                    </optgroup>
+                    <optgroup label="Nasdaq 100">
+                      <option value="nas">NAS100 CFD (check your broker)</option>
+                      <option value="nq">Nasdaq futures, NQ ($20 a point)</option>
+                      <option value="mnq">Micro Nasdaq futures, MNQ ($2 a point)</option>
+                    </optgroup>
+                    <optgroup label="Crypto">
+                      <option value="crypto">Bitcoin, Ethereum or other coin (units)</option>
+                    </optgroup>
+                    <option value="custom">Custom</option>
+                  </select>
+                </div>
+                <div class="row2">
+                  <div class="fld"><label for="p-acc">Account size ($)</label><input id="p-acc" name="acc" type="number" inputmode="decimal" min="0" value="10000"></div>
+                  <div class="fld"><label for="p-risk">Risk per trade (%)</label><input id="p-risk" name="risk" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
+                </div>
+                <div class="row2">
+                  <div class="fld"><label for="p-entry">Entry price</label><input id="p-entry" name="entry" type="number" inputmode="decimal" step="any" value="4120"></div>
+                  <div class="fld"><label for="p-stop">Stop-loss price</label><input id="p-stop" name="stop" type="number" inputmode="decimal" step="any" value="4110"></div>
+                </div>
+                <div class="row2">
+                  <div class="fld"><label for="p-mult">$ per 1.00 move, per lot</label><input id="p-mult" name="mult" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+                  <div class="fld"><label for="p-step">Smallest size</label><input id="p-step" name="step" type="number" inputmode="decimal" min="0" step="any" value="0.01"></div>
+                </div>
+              </form>
+              <div class="out" data-out="position"></div>
+            </div>
+            <div class="howto"><div><b>Risk 0.5–2%</b>Most professionals risk a small, fixed share of capital per trade so a losing streak stays survivable.</div><div><b>Stop first</b>Place the stop where your idea is proven wrong, then let this tool decide the size.</div><div><b>Sizes round down</b>Size is rounded down to your broker's smallest step (0.01 lots, 1 contract), so actual risk can be a little lower than planned.</div></div>
+          </section>
+
+          <!-- 02 Risk reward -->
+          <section class="card tool" id="riskreward" role="tabpanel" aria-labelledby="t-riskreward" hidden>
+            <header class="tool__head"><h2 class="h3">Risk : reward &amp; breakeven win rate</h2><p>Check whether a trade is worth taking. A higher reward-to-risk ratio means you can be wrong more often and still come out ahead.</p></header>
+            <div class="tool__body">
+              <form class="form" data-calc="riskreward" novalidate>
+                <div class="fld"><label for="r-entry">Entry price</label><input id="r-entry" name="entry" type="number" inputmode="decimal" step="any" value="25400"></div>
+                <div class="row2">
+                  <div class="fld"><label for="r-stop">Stop-loss</label><input id="r-stop" name="stop" type="number" inputmode="decimal" step="any" value="25340"></div>
+                  <div class="fld"><label for="r-target">Target</label><input id="r-target" name="target" type="number" inputmode="decimal" step="any" value="25545"></div>
+                </div>
+                <div class="fld"><label for="r-win">Your expected win rate (%)</label><input id="r-win" name="win" type="number" inputmode="decimal" min="0" max="100" value="45"></div>
+              </form>
+              <div class="out" data-out="riskreward"></div>
+            </div>
+            <div class="howto"><div><b>Breakeven win rate</b>= 1 ÷ (1 + R:R). At 1:2 you only need to win 33.3% of trades to break even, before costs.</div><div><b>Expectancy</b>Average result per trade in units of risk (R). Positive means the setup pays over many trades.</div><div><b>Be honest</b>Use the win rate from your journal, not the one you hope for.</div></div>
+          </section>
+
+          <!-- 03 Fibonacci -->
+          <section class="card tool" id="fibonacci" role="tabpanel" aria-labelledby="t-fibonacci" hidden>
+            <header class="tool__head"><h2 class="h3">Fibonacci retracement &amp; extension</h2><p>Enter the swing high and swing low of a move. In an uptrend, retracements are possible support on the pullback and extensions are possible targets above the high.</p></header>
+            <div class="tool__body">
+              <form class="form" data-calc="fibonacci" novalidate>
+                <div class="fld"><span class="lbl">Trend of the move <span class="muted">(up: low → high)</span></span><div class="seg" data-name="dir"><button type="button" aria-pressed="true" data-v="up">Uptrend</button><button type="button" aria-pressed="false" data-v="down">Downtrend</button></div></div>
+                <div class="row2">
+                  <div class="fld"><label for="f-high">Swing high</label><input id="f-high" name="high" type="number" inputmode="decimal" step="any" value="98500"></div>
+                  <div class="fld"><label for="f-low">Swing low</label><input id="f-low" name="low" type="number" inputmode="decimal" step="any" value="84200"></div>
+                </div>
+              </form>
+              <div class="out" data-out="fibonacci"></div>
+            </div>
+            <div class="howto"><div><b>61.8% &amp; 65%</b>The zone between them is often called the golden pocket. Watch for a reaction, don't assume one.</div><div><b>Confluence</b>A level is stronger when it matches prior support/resistance, a round number or a pivot.</div><div><b>Extensions</b>127.2% and 161.8% are common first and second targets after the move resumes.</div></div>
+          </section>
+
+          <!-- 04 Pivots -->
+          <section class="card tool" id="pivots" role="tabpanel" aria-labelledby="t-pivots" hidden>
+            <header class="tool__head"><h2 class="h3">Pivot point calculator</h2><p>Enter the previous session's high, low and close to get today's levels. Intraday traders use these as reference points for support and resistance.</p></header>
+            <div class="tool__body">
+              <form class="form" data-calc="pivots" novalidate>
+                <div class="fld"><label for="v-high">Previous high</label><input id="v-high" name="high" type="number" inputmode="decimal" step="any" value="4152.40"></div>
+                <div class="fld"><label for="v-low">Previous low</label><input id="v-low" name="low" type="number" inputmode="decimal" step="any" value="4098.10"></div>
+                <div class="fld"><label for="v-close">Previous close</label><input id="v-close" name="close" type="number" inputmode="decimal" step="any" value="4131.60"></div>
+              </form>
+              <div class="out" data-out="pivots"></div>
+            </div>
+            <div class="howto"><div><b>Classic</b>The most widely watched. The central pivot (P) often acts as the day's balance point.</div><div><b>Fibonacci</b>Uses 38.2%, 61.8% and 100% of the prior range around the pivot.</div><div><b>Camarilla</b>Tighter levels around the close; R3/S3 are often watched for reversals, R4/S4 for breakouts.</div></div>
+          </section>
+
+          <!-- 05 Compounding -->
+          <section class="card tool" id="compounding" role="tabpanel" aria-labelledby="t-compounding" hidden>
+            <header class="tool__head"><h2 class="h3">Compounding calculator</h2><p>See how a steady monthly return and regular additions grow an account. Use it to set realistic expectations, not to chase a number.</p></header>
+            <div class="tool__body">
+              <form class="form" data-calc="compounding" novalidate>
+                <div class="fld"><span class="lbl">Currency</span><div class="seg" data-name="cur"><button type="button" aria-pressed="true" data-v="USD">$ USD</button><button type="button" aria-pressed="false" data-v="INR">₹ INR</button></div></div>
+                <div class="row2">
+                  <div class="fld"><label for="c-start">Starting capital</label><input id="c-start" name="start" type="number" inputmode="decimal" min="0" value="10000"></div>
+                  <div class="fld"><label for="c-add">Added each month</label><input id="c-add" name="add" type="number" inputmode="decimal" min="0" value="500"></div>
+                </div>
+                <div class="row2">
+                  <div class="fld"><label for="c-rate">Return per month (%)</label><input id="c-rate" name="rate" type="number" inputmode="decimal" step="0.1" value="2"></div>
+                  <div class="fld"><label for="c-months">Months</label><input id="c-months" name="months" type="number" inputmode="numeric" min="1" max="360" value="36"></div>
+                </div>
+              </form>
+              <div class="out" data-out="compounding"></div>
+            </div>
+            <div class="howto"><div><b>Reality check</b>Returns are never steady. Losing months happen, and a 2% monthly average is a very strong long-run result.</div><div><b>Additions matter</b>For small accounts, regular savings usually grow capital faster than returns do.</div><div><b>Costs</b>Brokerage, taxes and slippage are not included here.</div></div>
+          </section>
+
+          <!-- 06 Drawdown -->
+          <section class="card tool" id="drawdown" role="tabpanel" aria-labelledby="t-drawdown" hidden>
+            <header class="tool__head"><h2 class="h3">Drawdown &amp; losing-streak calculator</h2><p>Losses and gains are not symmetrical. Lose 50% and you need +100% to get back. This is why risk per trade must stay small.</p></header>
+            <div class="tool__body">
+              <form class="form" data-calc="drawdown" novalidate>
+                <div class="fld"><label for="d-loss">Account drawdown (%)</label><input id="d-loss" name="loss" type="number" inputmode="decimal" min="0" max="99" value="25"></div>
+                <div class="row2">
+                  <div class="fld"><label for="d-risk">Risk per trade (%)</label><input id="d-risk" name="risk" type="number" inputmode="decimal" min="0" step="0.1" value="2"></div>
+                  <div class="fld"><label for="d-streak">Losses in a row</label><input id="d-streak" name="streak" type="number" inputmode="numeric" min="1" max="50" value="8"></div>
+                </div>
+              </form>
+              <div class="out" data-out="drawdown"></div>
+            </div>
+            <div class="howto"><div><b>Streaks happen</b>Even a 55% win-rate strategy will see 6–8 losses in a row over a few hundred trades.</div><div><b>Risk compounds</b>Each loss is taken from a smaller balance, so the streak drawdown is slightly less than risk × losses.</div><div><b>Plan for it</b>Decide in advance what drawdown makes you pause and review.</div></div>
+          </section>
+
+          <p class="note">For education only. Results exclude spreads, commissions, swaps and funding, taxes and slippage. Contract sizes differ between brokers, especially for NAS100 CFDs. Always confirm them with yours.</p>
+        </div>
+      </div>
+    </section>
+
+  

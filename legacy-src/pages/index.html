@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>1618 Markets | Learn to trade gold, Nasdaq and crypto</title>
+  <meta name="description" content="Learn price structure, Fibonacci and risk management for gold (XAU/USD), the Nasdaq 100 and crypto. Courses, 1:1 mentorship, free trading tools and a free discovery call.">
+  <link rel="canonical" href="https://1618markets.com/">
+  <meta name="theme-color" content="#0B0B0A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="1618 Markets">
+  <meta property="og:title" content="1618 Markets | Learn to trade gold, Nasdaq and crypto">
+  <meta property="og:description" content="Learn price structure, Fibonacci and risk management for gold (XAU/USD), the Nasdaq 100 and crypto. Courses, 1:1 mentorship, free trading tools and a free discovery call.">
+  <meta property="og:url" content="https://1618markets.com/">
+  <meta property="og:image" content="https://1618markets.com/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"EducationalOrganization","name":"1618 Markets","url":"https://1618markets.com","logo":"https://1618markets.com/assets/img/logo.svg","description":"Trading education for gold, Nasdaq and crypto","sameAs":["https://www.instagram.com/1618markets/"]}
+  </script>
+</head>
+<body data-page="index">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr" id="hdr">
+    <div class="hdr__bar wrap">
+      <a class="brand" href="./" aria-label="1618 Markets, home">
+        <img src="assets/img/logo.svg" alt="" width="34" height="34">
+        <span class="brand__name">1618 <span>Markets</span></span>
+      </a>
+      <nav class="hdr__nav" aria-label="Main">
+        <a href="./" data-nav="home" aria-current="page">Home</a>
+        <a href="markets.html" data-nav="markets">Live markets</a>
+        <a href="tools.html" data-nav="tools">Tools</a>
+        <a href="learn.html" data-nav="learn">Learn</a>
+        <a href="./#programs" data-nav="programs">Programs</a>
+      </nav>
+      <div class="hdr__end">
+        <a class="hdr__ig" href="https://www.instagram.com/1618markets/" target="_blank" rel="noopener" aria-label="Instagram @1618markets">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="f"/></svg>
+        </a>
+        <a class="btn btn--gold btn--sm" href="book.html" data-nav="book">Book a free call</a>
+        <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+      <a href="./">Home</a>
+      <a href="markets.html">Live markets</a>
+      <a href="tools.html">Trader tools</a>
+      <a href="learn.html">Learn</a>
+      <a href="./#programs">Programs</a>
+      <a href="book.html">Book a free call</a>
+      <a href="https://www.instagram.com/1618markets/" target="_blank" rel="noopener">Instagram @1618markets</a>
+    </nav>
+    <div class="tape" data-tv="ticker" aria-label="Live market prices"></div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <span class="kicker rv">Trading education · Gold, Nasdaq &amp; crypto</span>
+          <h1 class="h1 rv" data-d="60">Learn to trade with a plan you can <span class="metal">repeat.</span></h1>
+          <p class="lead rv" data-d="120">1618 Markets teaches price structure, Fibonacci levels and risk management, the skills that matter when real money is on the line. Courses and 1:1 mentorship for three markets only: gold, the Nasdaq 100 and crypto.</p>
+          <div class="hero__cta rv" data-d="180">
+            <a class="btn btn--gold" href="book.html">Book a free call</a>
+            <a class="btn btn--line" href="#programs">See the programs</a>
+          </div>
+          <ul class="hero__markets rv" data-d="240" aria-label="Markets we teach">
+            <li class="chip"><i></i>Gold · XAU/USD</li>
+            <li class="chip chip--ndx"><i></i>Nasdaq 100</li>
+            <li class="chip chip--crypto"><i></i>Bitcoin &amp; crypto</li>
+          </ul>
+        </div>
+
+        <section class="card clock rv" data-d="120" aria-labelledby="clockTitle">
+          <header class="clock__head">
+            <h2 id="clockTitle">Markets right now</h2>
+            <span class="clock__now" id="clockNow"></span>
+          </header>
+          <svg class="ring" id="ring" viewBox="0 0 240 240" role="img" aria-label="24-hour clock in your local time showing when gold, the Nasdaq 100, and the London and New York sessions are open"></svg>
+          <ul class="sessions" id="sessionList" aria-live="polite"></ul>
+          <p class="clock__ov" id="overlap"></p>
+          <p class="clock__foot">Rings show today's hours in your time, outermost first: gold, Nasdaq 100 cash session, London session, New York session. Holidays not included. <a class="link" href="markets.html#sessions">All market hours</a></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="markets">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="kicker rv">What we trade and teach</span>
+          <h2 class="h2 rv">Three markets. One method.</h2>
+          <p class="rv">We stay with the markets we trade ourselves. Gold, the Nasdaq 100 and crypto move on the same forces, the US dollar, interest rates and risk appetite, so learning one helps you read the other two.</p>
+        </header>
+        <div class="mkts">
+          <article class="card mkt rv">
+            <div class="mkt__art"><span class="mkt__sym">XAU/USD</span><img src="assets/img/m-gold.svg" alt="" width="240" height="170" loading="lazy"></div>
+            <div class="mkt__body">
+              <h3 class="h3">Gold</h3>
+              <p>Spot gold against the dollar. Fast, liquid and very sensitive to US data, so we teach you to plan around the calendar, not get caught by it.</p>
+              <ul><li>Dollar index and real yields</li><li>London and New York session behaviour</li><li>Stops sized for gold's volatility</li></ul>
+              <span class="mkt__hrs">Sun–Fri, 23 hours a day</span>
+            </div>
+          </article>
+          <article class="card mkt mkt--ndx rv" data-d="60">
+            <div class="mkt__art"><span class="mkt__sym">NAS100 · NQ</span><img src="assets/img/m-nasdaq.svg" alt="" width="240" height="170" loading="lazy"></div>
+            <div class="mkt__body">
+              <h3 class="h3">Nasdaq 100</h3>
+              <p>The US tech index, traded through futures (NQ, MNQ) or index CFDs. Clean trends, a sharp opening hour and big moves on earnings and CPI days.</p>
+              <ul><li>The 09:30 New York open</li><li>Earnings and macro-data weeks</li><li>Point value and contract sizing</li></ul>
+              <span class="mkt__hrs">Cash session 09:30–16:00 New York</span>
+            </div>
+          </article>
+          <article class="card mkt mkt--crypto rv" data-d="120">
+            <div class="mkt__art"><span class="mkt__sym">BTC · ETH</span><img src="assets/img/m-crypto.svg" alt="" width="240" height="170" loading="lazy"></div>
+            <div class="mkt__body">
+              <h3 class="h3">Crypto</h3>
+              <p>Bitcoin, Ethereum and the major coins. A market that never closes needs firm rules: when you trade, how much leverage, and when you step away.</p>
+              <ul><li>Weekend and overnight risk</li><li>Leverage and funding costs</li><li>Spot vs perpetual futures</li></ul>
+              <span class="mkt__hrs">Trades 24/7</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="method">
+      <div class="wrap method">
+        <div>
+          <span class="kicker rv">Why “1618”</span>
+          <h2 class="h2 rv">Named after 1.618, the ratio behind Fibonacci levels.</h2>
+          <p class="lead rv">Pull a Fibonacci tool across a move and the 61.8% level is that ratio at work. It is not magic. It is a useful place to look when other evidence points there too. That idea runs through everything we teach.</p>
+          <div class="method__list">
+            <div class="pillar rv"><span class="pillar__n">01</span><div><h3>Read the structure first</h3><p>Trend, range or reversal: higher highs and lower lows tell you which side to trade before any indicator does.</p></div></div>
+            <div class="pillar rv"><span class="pillar__n">02</span><div><h3>Trade only where levels agree</h3><p>A Fibonacci level counts when it lines up with prior support or resistance and a clean reaction in price.</p></div></div>
+            <div class="pillar rv"><span class="pillar__n">03</span><div><h3>Decide the loss before the entry</h3><p>Every trade starts with a stop. Position size comes from the stop and a fixed share of your capital, every time.</p></div></div>
+          </div>
+        </div>
+        <figure class="card fibchart rv">
+          <figcaption class="fibchart__bar"><span>Retracement to 61.8%</span><span>Illustration</span></figcaption>
+          <div class="fibchart__cv"><canvas id="fibChart" aria-label="Illustration: price rallies from a swing low to a swing high, pulls back to the 61.8% retracement and bounces" role="img"></canvas></div>
+          <p class="fibchart__cap">Price rallies, retraces to 61.8% of the move, reacts and continues. Learning when this does <em>not</em> happen is just as important.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="programs">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="kicker rv">Programs</span>
+          <h2 class="h2 rv">Start free. Go deeper when you're ready.</h2>
+          <p class="rv">Not sure which fits? Book a free call. We'll ask about your experience, capital and goals, then recommend the right starting point, even if that's the free material.</p>
+        </header>
+        <div class="progs">
+          <article class="card prog rv">
+            <span class="prog__tag">Free</span>
+            <h3>Free learning</h3>
+            <p class="prog__for">For anyone starting out or checking whether our approach suits them.</p>
+            <dl class="prog__meta"><div><dt>Format</dt><dd>Instagram, articles</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
+            <ul>
+              <li>Chart breakdowns on Instagram</li>
+              <li>Written lessons on this site</li>
+              <li>Position size, Fibonacci &amp; pivot calculators</li>
+              <li>Live market hours and economic calendar</li>
+            </ul>
+            <a class="btn btn--line btn--block" href="learn.html">Start with the free lessons</a>
+          </article>
+
+          <article class="card prog prog--main rv" data-d="60">
+            <span class="prog__tag">Course</span>
+            <h3>Foundation program</h3>
+            <p class="prog__for">For beginners and early traders who want a complete, structured method.</p>
+            <dl class="prog__meta"><div><dt>Format</dt><dd>Live online classes</dd></div><div><dt>Fee</dt><dd>Shared on the call</dd></div></dl>
+            <ul>
+              <li>Market structure &amp; candlestick reading</li>
+              <li>Fibonacci retracements &amp; extensions</li>
+              <li>Support, resistance &amp; confluence</li>
+              <li>Risk, position sizing &amp; trade management</li>
+              <li>Building and reviewing a trading journal</li>
+              <li>Recordings and Q&amp;A sessions</li>
+            </ul>
+            <a class="btn btn--gold btn--block" href="book.html">Book a call about the course</a>
+          </article>
+
+          <article class="card prog rv" data-d="120">
+            <span class="prog__tag">Mentorship</span>
+            <h3>1:1 mentorship</h3>
+            <p class="prog__for">For active traders who want personal feedback on their own trades and process.</p>
+            <dl class="prog__meta"><div><dt>Format</dt><dd>One-to-one, online</dd></div><div><dt>Fee</dt><dd>Shared on the call</dd></div></dl>
+            <ul>
+              <li>A plan built around your market (gold, Nasdaq or crypto) and your capital</li>
+              <li>Regular reviews of your trades and journal</li>
+              <li>Help with sizing, discipline and drawdowns</li>
+              <li>Direct questions between sessions</li>
+            </ul>
+            <a class="btn btn--line btn--block" href="book.html">Apply for mentorship</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="path">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="kicker rv">How it works</span>
+          <h2 class="h2 rv">From first call to your own trading plan.</h2>
+        </header>
+        <ol class="path">
+          <li class="rv"><h3>Book a free call</h3><p>20 minutes on video. Tell us where you are and what you want from trading.</p></li>
+          <li class="rv" data-d="60"><h3>Get a recommendation</h3><p>Course, mentorship or the free material. We'll say honestly what fits your level.</p></li>
+          <li class="rv" data-d="120"><h3>Learn the method</h3><p>Structure, levels and risk, practised on real charts with feedback, not just theory.</p></li>
+          <li class="rv" data-d="180"><h3>Trade your written plan</h3><p>Leave with rules you wrote yourself, a journal and a weekly review habit.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="toolkit">
+      <div class="wrap">
+        <header class="sec__head sec__head--row">
+          <div>
+            <span class="kicker rv">Trader toolkit · free</span>
+            <h2 class="h2 rv">The tools we use every day, free for everyone.</h2>
+          </div>
+          <a class="link rv" href="tools.html">Open all tools →</a>
+        </header>
+        <div class="tiles rv">
+          <a class="tile" href="tools.html#position"><span class="tile__n">01</span><h3>Position size</h3><p>How many shares, lots or units to buy so a loss stays within your risk limit.</p><span class="tile__go" aria-hidden="true">↗</span></a>
+          <a class="tile" href="tools.html#fibonacci"><span class="tile__n">02</span><h3>Fibonacci levels</h3><p>Retracement and extension prices from any swing high and low.</p><span class="tile__go" aria-hidden="true">↗</span></a>
+          <a class="tile" href="tools.html#pivots"><span class="tile__n">03</span><h3>Pivot points</h3><p>Classic, Fibonacci and Camarilla levels from yesterday's high, low and close.</p><span class="tile__go" aria-hidden="true">↗</span></a>
+          <a class="tile" href="tools.html#riskreward"><span class="tile__n">04</span><h3>Risk : reward</h3><p>Reward-to-risk ratio and the win rate you need just to break even.</p><span class="tile__go" aria-hidden="true">↗</span></a>
+          <a class="tile" href="tools.html#compounding"><span class="tile__n">05</span><h3>Compounding</h3><p>See how monthly returns and additions grow capital over time.</p><span class="tile__go" aria-hidden="true">↗</span></a>
+          <a class="tile" href="markets.html"><span class="tile__n">06</span><h3>Live markets</h3><p>Charts, economic calendar, heatmaps and session hours in your time.</p><span class="tile__go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="live">
+      <div class="wrap">
+        <header class="sec__head sec__head--row">
+          <div>
+            <span class="kicker rv">Live markets</span>
+            <h2 class="h2 rv">Gold, Nasdaq and crypto in one view.</h2>
+          </div>
+          <a class="link rv" href="markets.html">Full charts &amp; calendar →</a>
+        </header>
+        <div class="tv tv--md rv" data-tv="overview"><span class="tv__load">Loading live prices…</span></div>
+        <p class="note">Data from TradingView. Some prices may be delayed.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="about">
+      <div class="wrap about">
+        <div class="about__copy">
+          <span class="kicker rv">About 1618 Markets</span>
+          <h2 class="h2 rv">Education first. No tips, no signals.</h2>
+          <p class="rv">Most new traders lose money for the same reasons: no plan, positions that are too large, and decisions made on someone else's tip. <strong>1618 Markets exists to teach the opposite:</strong> a written process, risk set before every trade, and the habit of reviewing what happened.</p>
+          <p class="rv">We teach. We don't manage money, take deposits or tell you what to buy or sell. You learn to make your own decisions, with a method you understand.</p>
+          <p class="rv"><a class="link" href="https://www.instagram.com/1618markets/" target="_blank" rel="noopener">See our daily chart work on Instagram →</a></p>
+        </div>
+        <aside class="card ratio rv" aria-label="The golden ratio">
+          <span class="ratio__num metal">1.618</span>
+          <div class="ratio__bar" aria-hidden="true"><span style="flex:1.618"></span><span style="flex:1"></span></div>
+          <div class="ratio__legend" aria-hidden="true"><span>61.8%</span><span>38.2%</span></div>
+          <p>Divide any number in the Fibonacci sequence by the one before it and the answer gets closer to 1.618. Its inverse, 0.618, gives the 61.8% retracement traders watch.</p>
+          <dl>
+            <div><dt>0.382</dt><dd>shallow pullback</dd></div>
+            <div><dt>0.618</dt><dd>golden ratio level</dd></div>
+            <div><dt>1.618</dt><dd>extension target</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="card ig rv">
+          <div class="ig__mark"><img src="assets/img/logo.svg" alt=""></div>
+          <div>
+            <h2 class="h2">Free lessons on Instagram</h2>
+            <p>Chart breakdowns, Fibonacci setups and risk lessons from @1618markets. It's the easiest way to see how we think before you book a call.</p>
+          </div>
+          <a class="btn btn--gold" href="https://www.instagram.com/1618markets/" target="_blank" rel="noopener">Follow @1618markets</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="faq">
+      <div class="wrap faq">
+        <header class="sec__head sec__head--flush">
+          <span class="kicker rv">FAQ</span>
+          <h2 class="h2 rv">Common questions</h2>
+          <p class="rv">Anything else? Ask on the free call or email <a class="link" href="mailto:hello@1618markets.com">hello@1618markets.com</a>.</p>
+        </header>
+        <div class="faq__list">
+          <details class="qa" open><summary>Do you give trading tips or signals?</summary><div class="qa__a"><p>No. 1618 Markets is an education provider. We teach you how to analyse a chart and manage risk so you can make your own decisions. We don't send buy or sell calls, manage money or accept funds to trade on your behalf.</p></div></details>
+          <details class="qa"><summary>I'm a complete beginner. Is this for me?</summary><div class="qa__a"><p>Yes. The Foundation program starts from how a candlestick chart works. Begin with the free lessons and tools, then book a call if you want structured teaching.</p></div></details>
+          <details class="qa"><summary>How much capital do I need to start trading?</summary><div class="qa__a"><p>You don't need capital to start learning. Practise on charts and a paper journal first. When you do trade, start with an amount you can afford to lose entirely, and keep the risk on each trade small, typically 0.5–2% of your account.</p></div></details>
+          <details class="qa"><summary>Is trading gold, Nasdaq and crypto with leverage risky?</summary><div class="qa__a"><p>Very. Gold CFDs, index futures and crypto perpetuals are all leveraged, so small moves become large gains or losses. In Europe, CFD brokers must publish the share of retail accounts that lose money, and it is usually between about 70% and 90%. That is why we teach risk management before strategy. Never trade money you need.</p></div></details>
+          <details class="qa"><summary>Why only gold, Nasdaq and crypto?</summary><div class="qa__a"><p>Because that's what we trade. Teaching a few markets in depth beats covering everything thinly. All three are liquid, trade most of the day and respond to the same US news, which keeps one study routine manageable.</p></div></details>
+          <details class="qa"><summary>Are classes live or recorded?</summary><div class="qa__a"><p>The Foundation program runs as live online classes, and recordings are shared so you can revise. Mentorship is one-to-one over video. Schedules and fees are explained on the free call.</p></div></details>
+          <details class="qa"><summary>Which broker should I use?</summary><div class="qa__a"><p>We don't recommend or take referral fees from any broker. Use one that is regulated where you live, and check that the product is allowed for you: for example, residents of India should know that the RBI publishes an Alert List of forex and CFD platforms that are not authorised. Then compare costs, platform reliability and support.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="card cta rv">
+          <div>
+            <h2 class="h2">Not sure where to start? Talk to us.</h2>
+            <p>A free 20-minute video call. Tell us about your experience and goals and we'll recommend a next step. No pressure to sign up.</p>
+          </div>
+          <div class="cta__btns">
+            <a class="btn btn--gold" href="book.html">Pick a time</a>
+            <a class="btn btn--line" href="https://www.instagram.com/1618markets/" target="_blank" rel="noopener">Message on Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__top">
+        <div class="ftr__brand">
+          <a class="brand" href="./" aria-label="1618 Markets, home">
+            <img src="assets/img/logo.svg" alt="" width="34" height="34">
+            <span class="brand__name">1618 <span>Markets</span></span>
+          </a>
+          <p>Trading education for gold, the Nasdaq 100 and crypto. Price structure, Fibonacci and risk management, taught step by step.</p>
+          <a class="ftr__ig" href="https://www.instagram.com/1618markets/" target="_blank" rel="noopener">Follow @1618markets on Instagram</a>
+        </div>
+        <div class="ftr__cols">
+          <div>
+            <h2>Learn</h2>
+            <a href="./#programs">Programs</a>
+            <a href="learn.html">Free lessons</a>
+            <a href="book.html">Book a free call</a>
+          </div>
+          <div>
+            <h2>Trade</h2>
+            <a href="markets.html">Live markets</a>
+            <a href="markets.html#sessions">Market hours</a>
+            <a href="markets.html#calendar">Economic calendar</a>
+            <a href="tools.html">Calculators</a>
+          </div>
+          <div>
+            <h2>Company</h2>
+            <a href="mailto:hello@1618markets.com">hello@1618markets.com</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+          </div>
+        </div>
+      </div>
+      <p class="ftr__risk"><strong>Risk warning.</strong> Trading gold, index futures and CFDs, and crypto assets carries a high risk of loss, and leverage makes losses larger. Most retail traders of leveraged products lose money. 1618 Markets provides education only. Nothing on this website is investment advice or a recommendation to buy or sell. <a href="disclaimer.html">Read the full disclaimer</a>.</p>
+      <div class="ftr__end">
+        <span>© 2026 1618 Markets</span>
+        <span>Market data by <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js" defer></script>
+  
+</body>
+</html>
